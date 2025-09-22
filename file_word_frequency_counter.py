@@ -5,6 +5,7 @@ def main():
 
     words = get_words(file_path)
     c = Counter(words)
+    display_word_count(c)
  
 
 def get_words(file_path: str):
@@ -12,6 +13,15 @@ def get_words(file_path: str):
         text = f.read()
     words = text.split()
     return words
+
+def display_word_count(c: Counter):
+    count = 0
+    for word in c:
+        if count >= 10:
+            break
+        print(f"word: {word} ; frequency: {c[word]}")
+        count += 0
+
 
 
 
